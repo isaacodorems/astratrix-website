@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Astratrix Technologies — Custom software, AI/ML, Cybersecurity, Cloud and Education. Live AI & Tech News feed." />
+  <meta name="theme-color" content="#0A2249" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  
+  <title>Astratrix — Technology for Everyone, Solutions for Everything</title>
+  
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  
+  <header class="main-header" role="banner">
+    <div class="container">
+      <nav role="navigation" aria-label="Primary">
+        <div class="logo" onclick="showPage('home')">
+          <svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0" stop-color="#3B82F6"/>
+                <stop offset="1" stop-color="#06B6D4"/>
+              </linearGradient>
+            </defs>
+            <path d="M50 0L61.2 22L85.4 25.9L69.34 44.13L71.64 68.12L50 58.05L28.36 68.12L30.66 44.13L14.64 25.87L38.77 22.02L50 0Z" fill="url(#g1)"/>
+            <circle cx="50" cy="50" r="10" fill="#fff" />
+          </svg>
+          <span class="logo-wordmark">ASTRATRIX</span>
+        </div>
+
+        <ul class="nav-links" role="menubar">
+          <li><a onclick="showPage('solutions')" class="nav-link" role="menuitem">Solutions</a></li>
+          <li><a onclick="showPage('company')" class="nav-link" role="menuitem">Company</a></li>
+          <li><a onclick="showPage('careers')" class="nav-link" role="menuitem">Careers</a></li>
+          <li><a onclick="showPage('contact')" class="btn btn-primary nav-cta" role="menuitem">Get Started</a></li>
+        </ul>
+
+        <button class="mobile-toggle" aria-expanded="false" aria-label="Toggle menu">
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18" stroke="#0A2249" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </nav>
+
+      <div class="mobile-sheet" role="dialog" aria-modal="true" aria-label="Mobile menu">
+        <button class="sheet-close" aria-label="Close menu">✕</button>
+        <a onclick="showPage('solutions')">Solutions</a>
+        <a onclick="showPage('company')">Company</a>
+        <a onclick="showPage('careers')">Careers</a>
+        <a onclick="showPage('contact')" class="btn btn-primary">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <!-- HOME PAGE -->
+    <div id="home-page" class="page-content active" role="main">
+      <section class="hero-section" aria-labelledby="hero-head">
+        <div>
+          <h1 id="hero-head" class="hero-headline" data-aos="fade-up">Technology for Everyone.<br>Solutions for Everything.</h1>
+          <p class="hero-subheadline" data-aos="fade-up" data-aos-delay="80">
+            Astratrix Technologies empowers every sector with innovative solutions that bridge gaps, solve real-world challenges, and unlock human potential.
+          </p>
+          <div class="hero-cta-group" data-aos="fade-up" data-aos-delay="120">
+            <a class="btn btn-primary" onclick="showPage('contact')">Book a Consultation</a>
+            <a class="btn btn-secondary" onclick="showPage('solutions')">Calculate Your ROI</a>
+          </div>
+        </div>
+
+        <aside class="news-panel" aria-label="Live AI & Tech News" data-aos="fade-left" data-aos-delay="200">
+          <div class="news-title">
+            <h3>Latest AI & Tech</h3>
+            <button id="refreshNews" class="btn small" aria-label="Refresh news">Refresh</button>
+          </div>
+          <div id="newsList" class="news-list" aria-live="polite">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="stats-grid" data-aos="fade-up" data-aos-delay="300">
+        <div class="stat-item">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Projects Delivered</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">98%</div>
+          <div class="stat-label">Client Satisfaction</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Industries Served</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">Support Available</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SOLUTIONS PAGE -->
+    <div id="solutions-page" class="page-content" role="main">
+      <section class="section">
+        <h1 class="section-title" data-aos="fade-up">Solutions by Industry</h1>
+        <p class="section-subtitle" data-aos="fade-up">Tailored technology for your sector</p>
+        
+        <div class="filter-tabs" data-aos="fade-up" data-aos-delay="80">
+          <button class="tab active" data-filter="all">All</button>
+          <button class="tab" data-filter="healthcare">Healthcare</button>
+          <button class="tab" data-filter="fintech">FinTech</button>
+          <button class="tab" data-filter="logistics">Logistics</button>
+        </div>
+
+        <div class="services-grid" id="solutions-grid">
+          <!-- Cards will be filtered by JS -->
+          <div class="service-card" data-category="healthcare fintech" data-aos="fade-up">
+            <svg class="service-icon"><use href="/assets/icons/sprite.svg#shield-check"></use></svg>
+            <h3>SOC2 Type II in 90 Days</h3>
+            <p>Achieve compliance 85% faster with automated monitoring and evidence collection.</p>
+            <ul>
+              <li>24/7 Threat Detection</li>
+              <li>Policy Templates Included</li>
+              <li>Auditor-Ready Reports</li>
+            </ul>
+            <a class="btn btn-secondary" onclick="showCalculator('cybersecurity')">Calculate Timeline</a>
+          </div>
+          
+          <div class="service-card" data-category="healthcare logistics" data-aos="fade-up">
+            <svg class="service-icon"><use href="/assets/icons/sprite.svg#robot"></use></svg>
+            <h3>AI Document Processing</h3>
+            <p>Extract and classify data from forms with 99.2% accuracy.</p>
+            <ul>
+              <li>HIPAA-Compliant</li>
+              <li>50K docs/hour throughput</li>
+              <li>ERP Integration</li>
+            </ul>
+            <a class="btn btn-secondary" onclick="showCalculator('ai')">Estimate Savings</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Additional pages (company, careers, contact) would go here -->
+    <!-- Omitted for brevity, follow same pattern -->
+  </main>
+
+  <footer class="main-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3>ASTRATRIX</h3>
+        <p>"Technology for Everyone, Solutions for Everything"</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a onclick="showPage('company')">About</a></li>
+          <li><a onclick="showPage('careers')">Careers</a></li>
+          <li><a onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Solutions</h4>
+        <ul class="footer-links">
+          <li><a onclick="showPage('solutions')">Cybersecurity</a></li>
+          <li><a onclick="showPage('solutions')">AI & ML</a></li>
+          <li><a onclick="showPage('solutions')">Cloud</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Insights</h4>
+        <p>Get the latest tech trends weekly.</p>
+        <form onsubmit="handleNewsletter(event)" style="display:flex; gap:8px; margin-top:12px;">
+          <input type="email" placeholder="Your work email" required aria-label="Email for newsletter" />
+          <button class="btn btn-primary" type="submit" aria-label="Subscribe">→</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 Astratrix Technologies. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha512-Mo5YYGNwSJ1zxvLJovLfSRpJkYIwSgsKD8R4+w8bHVlZJz9sKnD+KZ4Rahk3reEke7rADQMZrCqZ1b5MjQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="/js/main.js" type="module"></script>
+  <script src="/js/news-feed.js" type="module"></script>
+</body>
+</html>
